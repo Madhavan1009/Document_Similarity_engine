@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+# Large raw data and built artifacts are rebuilt with `python main.py`
+data/raw/bbc/
+models/*.model
+models/*.npy
+models/*.pkl
+data/processed/*.csv

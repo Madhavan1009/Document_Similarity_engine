@@ -1,0 +1,13 @@
+# Phase 14 — Render Blueprint (optional cloud deployment)
+# Commit this file to your GitHub repo, then in Render choose
+# "New +" -> "Blueprint" and point it at the repo. Render reads this file,
+# builds the Dockerfile, and deploys the API automatically.
+services:
+  - type: web
+    name: document-similarity-engine
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    # Render injects $PORT; the Dockerfile CMD already binds to it.
+    healthCheckPath: /
+    autoDeploy: true

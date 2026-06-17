@@ -1,0 +1,15 @@
+# Phase 13 — Docker Compose
+# One command to build the image and run the API locally:
+#     docker compose up --build
+# Then open http://localhost:8000/docs
+
+services:
+  similarity-api:
+    build: .
+    image: document-similarity-engine:latest
+    container_name: document_similarity_engine
+    ports:
+      - "8000:8000"          # host:container
+    environment:
+      - PORT=8000
+    restart: unless-stopped
